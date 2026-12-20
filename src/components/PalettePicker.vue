@@ -13,7 +13,7 @@
     </ColorAreaArea>
   </ColorAreaRoot>
   <q-page-sticky position="bottom-right" :offset="[18, 18]">
-    <q-btn fab icon="add" :style="{ backgroundColor: useableColor }" />
+    <q-btn fab icon="add" :style="[{ backgroundColor: useableColor }, { color: 'contrast-color(' + useableColor + ')' }]" />
   </q-page-sticky>
 </template>
 
@@ -42,8 +42,8 @@ function convertColorToUseableHSL(color: Array<number>) {
 .palette-picker {
   position: relative;
   display: block;
-  block-size: 100vw;
-  inline-size: 100dvh;
+  block-size: 100dvh;
+  inline-size: 100vw;
   cursor: crosshair;
   touch-action: none;
   overflow: clip;
