@@ -6,6 +6,7 @@
     y-channel="s"
     as="div"
     class="palette-picker"
+    @change-end="colorChangedEnd"
   >
     <ColorAreaArea as="div" class="palette-picker__area">
       <ColorAreaGradient as="div" class="palette-picker__gradient" />
@@ -19,6 +20,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { Color } from '@urcolor/core';
 import { usePaletteStore } from '@/stores/palette-store';
 import {
   useColor,
@@ -42,10 +44,15 @@ function roundToTwoDecimals(value: number) {
   return Math.round(value * 100) / 100;
 }
 
+function colorChangedEnd(nextColor: Color) {
+  color.value = nextColor;
+}
+
 function addColorToPalette() {
   const palette = usePaletteStore();
   palette.addColor(convertColorToUseableHSL(color.value.coords));
 }
+
 </script>
 
 <style scoped>
