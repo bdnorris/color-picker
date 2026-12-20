@@ -13,12 +13,13 @@
     </ColorAreaArea>
   </ColorAreaRoot>
   <q-page-sticky position="bottom-right" :offset="[18, 18]">
-    <q-btn fab icon="add" :style="[{ backgroundColor: useableColor }, { color: 'contrast-color(' + useableColor + ')' }]" />
+    <q-btn @click="addColorToPalette" fab icon="add" :style="[{ backgroundColor: useableColor }, { color: 'contrast-color(' + useableColor + ')' }]" />
   </q-page-sticky>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { usePaletteStore } from '@/stores/palette-store';
 import {
   useColor,
   ColorAreaRoot,
@@ -35,6 +36,11 @@ function convertColorToUseableHSL(color: Array<number>) {
   const saturation = (color[1] ?? 0) * 100;
   const lightness = (color[2] ?? 0) * 100;
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+}
+
+function addColorToPalette() {
+  const palette = usePaletteStore();
+  palette.addColor(convertColorToUseableHSL(color.value.coords));
 }
 </script>
 
