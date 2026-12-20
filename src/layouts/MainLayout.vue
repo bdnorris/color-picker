@@ -11,11 +11,7 @@
     </q-header>
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
-      <q-list>
-        <q-item-label header> My Palette </q-item-label>
-
-        <PaletteView v-for="item in colors" :key="item.color" v-bind="item" />
-      </q-list>
+      <PaletteView />
     </q-drawer>
 
     <q-page-container>
@@ -26,11 +22,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { storeToRefs } from 'pinia';
 import PaletteView from '@/components/PaletteView.vue';
-import { usePaletteStore } from '@/stores/palette-store';
-
-const { colors } = storeToRefs(usePaletteStore());
 
 const leftDrawerOpen = ref(false);
 
