@@ -16,6 +16,7 @@ export const usePaletteStore = defineStore("palette", {
 			this.colors = this.colors.filter((item) => item.color !== color);
 		},
 	},
+	persist: true,
 });
 
 if (import.meta.hot) {

@@ -1,5 +1,6 @@
 <template>
   <q-list>
+    <q-item-label header>My Palette</q-item-label>
     <q-item v-for="item in colors" :key="item.color">
       <q-item-section avatar>
         <q-avatar rounded size="xl" :style="{ backgroundColor: item.color }" />
