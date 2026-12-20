@@ -13,7 +13,7 @@
     </ColorAreaArea>
   </ColorAreaRoot>
   <q-page-sticky position="bottom-right" :offset="[18, 18]">
-    <q-btn @click="addColorToPalette" fab icon="add" :style="[{ backgroundColor: useableColor }, { color: 'contrast-color(' + useableColor + ')' }]" />
+    <q-btn @click="addColorToPalette" fab size="xl" icon="add" :style="[{ backgroundColor: useableColor }, { color: 'contrast-color(' + useableColor + ')' }]" />
   </q-page-sticky>
 </template>
 
@@ -32,10 +32,14 @@ const { color } = useColor('hsl(210, 80%, 50%)');
 const useableColor = computed(() => convertColorToUseableHSL(color.value.coords));
 
 function convertColorToUseableHSL(color: Array<number>) {
-  const hue = color[0] ?? 0;
-  const saturation = (color[1] ?? 0) * 100;
-  const lightness = (color[2] ?? 0) * 100;
+  const hue = roundToTwoDecimals(color[0] ?? 0);
+  const saturation = roundToTwoDecimals((color[1] ?? 0) * 100);
+  const lightness = roundToTwoDecimals((color[2] ?? 0) * 100);
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+}
+
+function roundToTwoDecimals(value: number) {
+  return Math.round(value * 100) / 100;
 }
 
 function addColorToPalette() {
@@ -48,8 +52,8 @@ function addColorToPalette() {
 .palette-picker {
   position: relative;
   display: block;
-  block-size: 100dvh;
   inline-size: 100vw;
+  block-size: calc(100dvh - var(--header-height));
   cursor: crosshair;
   touch-action: none;
   overflow: clip;

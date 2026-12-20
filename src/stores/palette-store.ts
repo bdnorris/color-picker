@@ -6,18 +6,14 @@ export interface PaletteColor {
 
 export const usePaletteStore = defineStore("palette", {
 	state: () => ({
-		colors: [
-			{
-				color: "hsl(210, 80%, 50%)",
-			},
-			{
-				color: "hsl(190, 40%, 50%)",
-			},
-		] satisfies PaletteColor[],
+		colors: [] as PaletteColor[],
 	}),
 	actions: {
 		addColor(color: string) {
 			this.colors.push({ color });
+		},
+		removeColor(color: string) {
+			this.colors = this.colors.filter((item) => item.color !== color);
 		},
 	},
 });
