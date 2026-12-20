@@ -12,9 +12,13 @@
       <ColorAreaThumb as="div" class="palette-picker__thumb" />
     </ColorAreaArea>
   </ColorAreaRoot>
+  <q-page-sticky position="bottom-right" :offset="[18, 18]">
+    <q-btn fab icon="add" :style="{ backgroundColor: useableColor }" />
+  </q-page-sticky>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import {
   useColor,
   ColorAreaRoot,
@@ -24,6 +28,14 @@ import {
 } from '@urcolor/vue';
 
 const { color } = useColor('hsl(210, 80%, 50%)');
+const useableColor = computed(() => convertColorToUseableHSL(color.value.coords));
+
+function convertColorToUseableHSL(color: Array<number>) {
+  const hue = color[0] ?? 0;
+  const saturation = (color[1] ?? 0) * 100;
+  const lightness = (color[2] ?? 0) * 100;
+  return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+}
 </script>
 
 <style scoped>
@@ -45,8 +57,8 @@ const { color } = useColor('hsl(210, 80%, 50%)');
 
 .palette-picker__thumb {
   position: absolute;
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
+  inline-size: 2rem;
+  block-size: 2rem;
   transform: var(--reka-slider-area-thumb-transform);
   border: 2px solid white;
   border-radius: 9999px;
