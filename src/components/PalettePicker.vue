@@ -1,27 +1,40 @@
 <template>
-  <ColorAreaRoot
-    v-model="color"
-    color-space="hsl"
-    x-channel="h"
-    y-channel="s"
-    as="div"
-    class="palette-picker"
-    @change-end="colorChangedEnd"
-  >
-    <ColorAreaArea as="div" class="palette-picker__area">
-      <ColorAreaGradient as="div" class="palette-picker__gradient" />
-      <ColorAreaThumb as="div" class="palette-picker__thumb" />
-    </ColorAreaArea>
-  </ColorAreaRoot>
-  <q-page-sticky position="bottom-right" :offset="[18, 18]">
-    <q-btn @click="addColorToPalette" fab size="xl" icon="add" :style="[{ backgroundColor: useableColor }, { color: 'contrast-color(' + useableColor + ')' }]" />
-  </q-page-sticky>
+  <div class="picker-shell">
+    <div class="picker-stage">
+      <ColorAreaRoot
+        v-model="color"
+        color-space="hsl"
+        x-channel="h"
+        y-channel="s"
+        as="div"
+        class="palette-picker"
+      >
+        <ColorAreaArea as="div" class="palette-picker__area">
+          <ColorAreaGradient as="div" class="palette-picker__gradient" />
+          <ColorAreaThumb as="div" class="palette-picker__thumb" />
+        </ColorAreaArea>
+      </ColorAreaRoot>
+
+      <q-btn
+        class="picker-shell__add"
+        fab
+        size="xl"
+        icon="add"
+        aria-label="Add to palette"
+        :style="[{ backgroundColor: formats.hex }, { color: 'contrast-color(' + formats.hex + ')' }]"
+        @click="addColorToPalette"
+      />
+    </div>
+
+    <ColorReadout v-model="color" />
+  </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { Color } from '@urcolor/core';
+import ColorReadout from '@/components/ColorReadout.vue';
 import { usePaletteStore } from '@/stores/palette-store';
+import { formatColor } from '@/utils/color-formats';
 import {
   useColor,
   ColorAreaRoot,
@@ -31,36 +44,32 @@ import {
 } from '@urcolor/vue';
 
 const { color } = useColor('hsl(210, 80%, 50%)');
-const useableColor = computed(() => convertColorToUseableHSL(color.value.coords));
-
-function convertColorToUseableHSL(color: Array<number>) {
-  const hue = roundToTwoDecimals(color[0] ?? 0);
-  const saturation = roundToTwoDecimals((color[1] ?? 0) * 100);
-  const lightness = roundToTwoDecimals((color[2] ?? 0) * 100);
-  return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-}
-
-function roundToTwoDecimals(value: number) {
-  return Math.round(value * 100) / 100;
-}
-
-function colorChangedEnd(nextColor: Color) {
-  color.value = nextColor;
-}
+const formats = computed(() => formatColor(color.value));
 
 function addColorToPalette() {
   const palette = usePaletteStore();
-  palette.addColor(convertColorToUseableHSL(color.value.coords));
+  palette.addColor(formats.value.hsl);
 }
-
 </script>
 
 <style scoped>
+.picker-shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  inline-size: 100%;
+  block-size: calc(100dvh - var(--header-height));
+}
+
+.picker-stage {
+  position: relative;
+  min-block-size: 0;
+}
+
 .palette-picker {
   position: relative;
   display: block;
-  inline-size: 100vw;
-  block-size: calc(100dvh - var(--header-height));
+  block-size: 100%;
   cursor: crosshair;
   touch-action: none;
   overflow: clip;
@@ -80,13 +89,19 @@ function addColorToPalette() {
   border: 2px solid white;
   border-radius: 9999px;
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.3),
-    0 2px 4px rgba(0, 0, 0, 0.3);
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    0 2px 4px rgb(0 0 0 / 0.3);
 
   &:focus-visible {
     box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.3),
-      0 0 0 3px rgba(66, 153, 225, 0.6);
+      0 0 0 1px rgb(0 0 0 / 0.3),
+      0 0 0 3px rgb(66 153 225 / 0.6);
   }
+}
+
+.picker-shell__add {
+  position: absolute;
+  inset-inline-end: 1.125rem;
+  inset-block-end: 1.125rem;
 }
 </style>
