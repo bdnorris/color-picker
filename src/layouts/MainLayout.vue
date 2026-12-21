@@ -7,16 +7,20 @@
           flat
           round
           icon="menu"
-          aria-label="Menu"
+          aria-label="Palette"
+          :aria-expanded="leftDrawerOpen"
+          aria-controls="palette-drawer"
           @click="toggleLeftDrawer"
-        />
+        >
+          <q-tooltip>Palette</q-tooltip>
+        </q-btn>
         <q-toolbar-title>
           <h1 class="app-title">Color Picker</h1>
         </q-toolbar-title>
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
+    <q-drawer id="palette-drawer" v-model="leftDrawerOpen" show-if-above bordered>
       <q-no-ssr>
         <PaletteView />
       </q-no-ssr>
