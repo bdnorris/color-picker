@@ -23,7 +23,9 @@
         aria-label="Add to palette"
         :style="[{ backgroundColor: formats.hex }, { color: 'contrast-color(' + formats.hex + ')' }]"
         @click="addColorToPalette"
-      />
+      >
+        <q-tooltip> Add to palette </q-tooltip>
+      </q-btn>
     </div>
 
     <ColorReadout v-model="color" />
