@@ -1,6 +1,9 @@
 <template>
   <q-list>
     <q-item-label header>My Palette</q-item-label>
+    <p v-if="colors.length === 0" class="palette-empty">
+      No colors saved yet. Pick a color, then use Add to palette.
+    </p>
     <q-item v-for="(item, index) in colors" :key="item.id" class="palette-row">
       <q-item-section avatar>
         <q-avatar rounded size="xl" :style="{ backgroundColor: item.color }" />
@@ -87,6 +90,14 @@ function removeColorFromPalette(id: string) {
 </script>
 
 <style scoped>
+.palette-empty {
+  margin: 0;
+  padding: 0.25rem 1rem 1rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
 .palette-row {
   align-items: flex-start;
 }
