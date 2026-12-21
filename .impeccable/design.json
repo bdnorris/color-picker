@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T02:07:34Z",
+  "title": "Design System: Color Picker Quasar Trial",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Quasar Blue",
+        "canonical": "#1976d2",
+        "tonalRamp": ["#0d2744", "#123a66", "#164e8a", "#1976d2", "#4a94dc", "#7bb1e6", "#b3d3f1", "#e6f1fb"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fff",
+        "tonalRamp": ["#121212", "#2a2a2a", "#4a4a4a", "#7a7a7a", "#b0b0b0", "#d6d6d6", "#f0f0f0", "#ffffff"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d1d1d",
+        "tonalRamp": ["#121212", "#1d1d1d", "#3a3a3a", "#5c5c5c", "#8a8a8a", "#b5b5b5", "#e0e0e0", "#f7f7f7"]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(29 29 29 / 0.16)",
+        "tonalRamp": ["#121212", "#2c2c2c", "#4d4d4d", "#7a7a7a", "#bdbdbd", "#d9d9d9", "#ececec", "#f7f7f7"]
+      },
+      "dark": {
+        "role": "neutral",
+        "displayName": "Dark Component",
+        "canonical": "#1d1d1d",
+        "tonalRamp": ["#0a0a0a", "#121212", "#1d1d1d", "#3a3a3a", "#6b6b6b", "#a3a3a3", "#d6d6d6", "#f5f5f5"]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Night Page",
+        "canonical": "#121212",
+        "tonalRamp": ["#0a0a0a", "#121212", "#1d1d1d", "#2c2c2c", "#4a4a4a", "#8a8a8a", "#d0d0d0", "#f5f5f5"]
+      },
+      "text-dark": {
+        "role": "neutral",
+        "displayName": "Dark Type",
+        "canonical": "#fff",
+        "tonalRamp": ["#121212", "#2a2a2a", "#5c5c5c", "#8a8a8a", "#bdbdbd", "#e0e0e0", "#f2f2f2", "#ffffff"]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "canonical": "rgb(255 255 255 / 0.16)",
+        "tonalRamp": ["#121212", "#1d1d1d", "#3a3a3a", "#6b6b6b", "#9a9a9a", "#c8c8c8", "#e8e8e8", "#ffffff"]
+      }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Title", "purpose": "App header name." },
+      "heading": { "displayName": "Heading", "purpose": "Current color section title." },
+      "body": { "displayName": "Body", "purpose": "Default UI text and empty-palette copy." },
+      "label": { "displayName": "Label", "purpose": "Field labels and Copy actions." },
+      "value": { "displayName": "Value", "purpose": "Hex, RGB, and HSL readings." }
+    },
+    "shadows": [
+      {
+        "name": "header-lift",
+        "value": "Quasar elevated header shadow",
+        "purpose": "The only lifted chrome."
+      },
+      {
+        "name": "thumb-edge",
+        "value": "0 0 0 1px rgb(0 0 0 / 0.3), 0 2px 4px rgb(0 0 0 / 0.3)",
+        "purpose": "Keep picker and lightness thumbs visible on the color field."
+      },
+      {
+        "name": "swatch-inset",
+        "value": "inset 0 0 0 1px rgb(0 0 0 / 0.16)",
+        "purpose": "Define the current-color swatch edge."
+      }
+    ],
+    "breakpoints": [
+      { "name": "readout-stack", "value": "600px" },
+      { "name": "drawer-show-if-above", "value": "Quasar show-if-above" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Quasar Blue bar with the notebook title.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-header-title\">Color Picker</span></header>",
+      "css": ".ds-header { display: flex; align-items: center; height: 3rem; padding: 0 12px; background: #1976d2; color: #fff; font-family: 'IBM Plex Sans Condensed', sans-serif; } .ds-header-title { font-size: 1.3125rem; font-weight: 400; letter-spacing: 0.01em; }"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Flat text action for copying a color value.",
+      "html": "<button class=\"ds-btn-copy\">Copy</button>",
+      "css": ".ds-btn-copy { min-width: 1.5rem; min-height: 1.5rem; padding: 4px 16px; border: 0; background: transparent; color: #1d1d1d; font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 0.875rem; font-weight: 600; } .ds-btn-copy:hover { background: rgb(29 29 29 / 0.08); } .ds-btn-copy:focus-visible { outline: 2px solid #1976d2; outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Unelevated Quasar Blue recovery action.",
+      "html": "<button class=\"ds-btn-primary\">Back to picker</button>",
+      "css": ".ds-btn-primary { min-width: 1.5rem; min-height: 1.5rem; padding: 4px 16px; border: 0; background: #1976d2; color: #fff; font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 0.875rem; font-weight: 600; } .ds-btn-primary:hover { background: #1565c0; } .ds-btn-primary:focus-visible { outline: 2px solid #1976d2; outline-offset: 2px; }"
+    },
+    {
+      "name": "Readout",
+      "kind": "custom",
+      "refersTo": "readout",
+      "description": "Current color record under the plane.",
+      "html": "<section class=\"ds-readout\"><div class=\"ds-swatch\"></div><div><h2 class=\"ds-heading\">Current color</h2><p class=\"ds-value\">#1980e6</p></div></section>",
+      "css": ".ds-readout { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem 1.25rem 1.25rem; background: #fff; color: #1d1d1d; border-top: 1px solid rgb(29 29 29 / 0.16); font-family: 'IBM Plex Sans Condensed', sans-serif; } .ds-swatch { width: 3.5rem; height: 3.5rem; border-radius: 0.5rem; background: #1980e6; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16); } .ds-heading { margin: 0 0 0.75rem; font-size: 1rem; font-weight: 600; line-height: 1.3; } .ds-value { margin: 0; font-size: 0.95rem; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Swatch",
+      "kind": "chip",
+      "refersTo": "swatch",
+      "description": "Rounded current-color sample.",
+      "html": "<div class=\"ds-swatch-chip\"></div>",
+      "css": ".ds-swatch-chip { width: 3.5rem; height: 3.5rem; border-radius: 0.5rem; background: #1980e6; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Picker Notebook",
+    "overview": "This is a working notebook for one job: pick a color, read it, and keep a short list. The page stays quiet so the color plane can carry the hue. Chrome is Quasar’s own header, drawer, list, and buttons, set in IBM Plex Sans Condensed and kept to the weights the trial actually loaded.\n\nLight surfaces are Paper under Ink, divided by Hairline. Dark surfaces follow Quasar Dark: Night Page under white type, with the same Hairline logic inverted. Quasar Blue stays on the header and primary actions in both modes. The notebook does not add a second theme switcher; Quasar’s Dark plugin follows the OS preference.",
+    "keyCharacteristics": [
+      "Color plane first, readout and palette as the written record",
+      "IBM Plex Sans Condensed at 400, 600, and 700, italic only at 400",
+      "Quasar Blue header and primary actions on Paper or Night Page",
+      "Hairline borders, one elevated header, otherwise flat",
+      "Dark surfaces come from Quasar Dark in auto mode"
+    ],
+    "rules": [
+      {
+        "name": "The Paper and Ink Rule",
+        "body": "Custom surfaces use `--surface`, `--text`, and `--border`. Do not hardcode a second light or dark pair in components.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quasar Dark Rule",
+        "body": "Dark mode is Quasar Dark with `dark: 'auto'`. Style dark surfaces through `body.body--dark`, not a separate theme class.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep custom surfaces on `--surface`, `--text`, and `--border`.",
+      "Do let Quasar Dark `auto` follow `prefers-color-scheme`.",
+      "Do keep IBM Plex Sans Condensed at 400, 600, and 700.",
+      "Do keep the header as the only elevated chrome."
+    ],
+    "donts": [
+      "Don't add a second dark-mode toggle beside Quasar Dark.",
+      "Don't hardcode Paper or Ink on components that already have tokens.",
+      "Don't introduce unused Quasar secondary or accent colors into this notebook.",
+      "Don't restore starter 404 chrome or extra trial routes."
+    ]
+  }
+}
