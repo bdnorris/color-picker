@@ -8,10 +8,20 @@
   --target-min: 1.5rem;
   --target-touch: 2.75rem;
   --plane-min: 10rem;
+  color-scheme: light;
 }
 
 body {
   font-family: var(--font-sans);
+  background: var(--surface);
+  color: var(--text);
+}
+
+body.body--dark {
+  --surface: #121212;
+  --text: #fff;
+  --border: rgb(255 255 255 / 0.16);
+  color-scheme: dark;
 }
 
 .visually-hidden {
