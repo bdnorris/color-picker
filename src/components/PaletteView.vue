@@ -1,7 +1,7 @@
 <template>
   <q-list>
     <q-item-label header>My Palette</q-item-label>
-    <q-item v-for="item in colors" :key="item.id" class="palette-row">
+    <q-item v-for="(item, index) in colors" :key="item.id" class="palette-row">
       <q-item-section avatar>
         <q-avatar rounded size="xl" :style="{ backgroundColor: item.color }" />
       </q-item-section>
@@ -18,7 +18,7 @@
             flat
             no-caps
             :label="copiedId === item.id ? 'Copied' : 'Copy hex'"
-            :aria-label="`Copy hex ${formatsFor(item.color)?.hex ?? item.color}`"
+            :aria-label="rowActionLabel('Copy hex', item, index)"
             @click="copyPaletteColor(item)"
           />
         </div>
@@ -30,7 +30,7 @@
         <q-btn
           class="palette-row__remove"
           icon="remove"
-          :aria-label="`Remove ${formatsFor(item.color)?.hex ?? item.color}`"
+          :aria-label="rowActionLabel('Remove', item, index)"
           @click="removeColorFromPalette(item.id)"
         />
       </q-item-section>
@@ -51,6 +51,11 @@ let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 function formatsFor(value: string) {
   return formatColorValue(value);
+}
+
+function rowActionLabel(action: string, item: PaletteColor, index: number) {
+  const hex = formatsFor(item.color)?.hex ?? item.color;
+  return `${action} ${hex}, item ${index + 1}`;
 }
 
 function statusFor(id: string) {

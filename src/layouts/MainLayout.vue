@@ -10,7 +10,9 @@
           aria-label="Menu"
           @click="toggleLeftDrawer"
         />
-        <q-toolbar-title> Color Picker </q-toolbar-title>
+        <q-toolbar-title>
+          <h1 class="app-title">Color Picker</h1>
+        </q-toolbar-title>
       </q-toolbar>
     </q-header>
 
@@ -35,3 +37,13 @@ function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value;
 }
 </script>
+
+<style scoped>
+.app-title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+</style>

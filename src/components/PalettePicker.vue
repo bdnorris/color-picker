@@ -29,11 +29,13 @@
     </div>
 
     <ColorReadout v-model="color" />
+
+    <p class="visually-hidden" aria-live="polite">{{ addStatus }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import ColorReadout from '@/components/ColorReadout.vue';
 import { usePaletteStore } from '@/stores/palette-store';
 import { formatColor } from '@/utils/color-formats';
@@ -47,10 +49,15 @@ import {
 
 const { color } = useColor('hsl(210, 80%, 50%)');
 const formats = computed(() => formatColor(color.value));
+const addStatus = ref('');
 
-function addColorToPalette() {
+async function addColorToPalette() {
   const palette = usePaletteStore();
+  const hex = formats.value.hex;
   palette.addColor(formats.value.hsl);
+  addStatus.value = '';
+  await nextTick();
+  addStatus.value = `Added ${hex} to palette.`;
 }
 </script>
 
