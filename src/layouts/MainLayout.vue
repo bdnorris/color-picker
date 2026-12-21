@@ -12,7 +12,7 @@
     </q-drawer>
 
     <q-page-container>
-      <router-view />
+      <IndexPage />
     </q-page-container>
   </q-layout>
 </template>
@@ -20,6 +20,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import PaletteView from '@/components/PaletteView.vue';
+import IndexPage from '@/pages/IndexPage.vue';
 
 const leftDrawerOpen = ref(false);
 
