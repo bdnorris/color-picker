@@ -8,6 +8,7 @@
   --target-min: 1.5rem;
   --target-touch: 2.75rem;
   --plane-min: 10rem;
+  --focus-ring: rgb(25 118 210 / 0.6);
   color-scheme: light;
 }
 
@@ -15,6 +16,21 @@ body {
   font-family: var(--font-sans);
   background: var(--surface);
   color: var(--text);
+  caret-color: var(--text);
+}
+
+::selection {
+  background: rgb(25 118 210 / 0.28);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--q-primary);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-color: color-mix(in srgb, var(--text) 40%, transparent) transparent;
 }
 
 body.body--dark {
@@ -37,8 +53,10 @@ body.body--dark {
   border: 0;
 }
 
-.q-header {
+.q-header,
+.q-toolbar {
   height: var(--header-height);
+  min-height: var(--header-height);
 }
 
 .menu-btn {

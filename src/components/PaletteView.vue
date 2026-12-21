@@ -25,7 +25,11 @@
             @click="copyPaletteColor(item)"
           />
         </div>
-        <p class="palette-row__status" aria-live="polite">
+        <p
+          class="palette-row__status"
+          :class="{ 'palette-row__status--idle': statusFor(item.id) === '' }"
+          aria-live="polite"
+        >
           {{ statusFor(item.id) }}
         </p>
       </q-item-section>
@@ -98,6 +102,10 @@ function removeColorFromPalette(id: string) {
   line-height: 1.4;
 }
 
+.q-list :deep(.q-item__label--header) {
+  color: var(--text);
+}
+
 .palette-row {
   align-items: flex-start;
 }
@@ -130,6 +138,11 @@ function removeColorFromPalette(id: string) {
   margin: 0.15rem 0 0;
   color: var(--text);
   font-size: 0.75rem;
+}
+
+.palette-row__status--idle {
+  min-block-size: 0;
+  margin: 0;
 }
 
 .palette-row :deep(.q-item__label--caption) {

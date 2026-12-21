@@ -165,7 +165,7 @@ async function copyFormat(id: FormatId, value: string) {
   &:focus-visible {
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 0.3),
-      0 0 0 3px rgb(66 153 225 / 0.6);
+      0 0 0 3px var(--focus-ring);
   }
 }
 
