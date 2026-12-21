@@ -1,7 +1,19 @@
 import { defineStore, acceptHMRUpdate } from "pinia";
 
 export interface PaletteColor {
+	id: string;
 	color: string;
+}
+
+function createPaletteId() {
+	return crypto.randomUUID();
+}
+
+function withPaletteId(item: Partial<PaletteColor> & { color: string }): PaletteColor {
+	return {
+		id: item.id || createPaletteId(),
+		color: item.color,
+	};
 }
 
 export const usePaletteStore = defineStore("palette", {
@@ -10,13 +22,19 @@ export const usePaletteStore = defineStore("palette", {
 	}),
 	actions: {
 		addColor(color: string) {
-			this.colors.push({ color });
+			this.colors.push({ id: createPaletteId(), color });
 		},
-		removeColor(color: string) {
-			this.colors = this.colors.filter((item) => item.color !== color);
+		removeColor(id: string) {
+			this.colors = this.colors.filter((item) => item.id !== id);
 		},
 	},
-	persist: true,
+	persist: {
+		afterHydrate: ({ store }) => {
+			store.colors = store.colors.map((item: Partial<PaletteColor> & { color: string }) =>
+				withPaletteId(item),
+			);
+		},
+	},
 });
 
 if (import.meta.hot) {

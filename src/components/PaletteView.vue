@@ -1,7 +1,7 @@
 <template>
   <q-list>
     <q-item-label header>My Palette</q-item-label>
-    <q-item v-for="item in colors" :key="item.color" class="palette-row">
+    <q-item v-for="item in colors" :key="item.id" class="palette-row">
       <q-item-section avatar>
         <q-avatar rounded size="xl" :style="{ backgroundColor: item.color }" />
       </q-item-section>
@@ -17,13 +17,13 @@
             flat
             dense
             no-caps
-            :label="copiedColor === item.color ? 'Copied' : 'Copy hex'"
+            :label="copiedId === item.id ? 'Copied' : 'Copy hex'"
             :aria-label="`Copy hex ${formatsFor(item.color)?.hex ?? item.color}`"
-            @click="copyPaletteColor(item.color)"
+            @click="copyPaletteColor(item)"
           />
         </div>
         <p class="palette-row__status" aria-live="polite">
-          {{ statusFor(item.color) }}
+          {{ statusFor(item.id) }}
         </p>
       </q-item-section>
       <q-item-section side>
@@ -31,7 +31,7 @@
           size="sm"
           icon="remove"
           :aria-label="`Remove ${formatsFor(item.color)?.hex ?? item.color}`"
-          @click="removeColorFromPalette(item.color)"
+          @click="removeColorFromPalette(item.id)"
         />
       </q-item-section>
     </q-item>
@@ -41,43 +41,43 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { storeToRefs } from 'pinia';
-import { usePaletteStore } from '@/stores/palette-store';
+import { usePaletteStore, type PaletteColor } from '@/stores/palette-store';
 import { copyText, formatColorValue } from '@/utils/color-formats';
 
 const { colors } = storeToRefs(usePaletteStore());
-const copiedColor = ref<string | null>(null);
-const failedColor = ref<string | null>(null);
+const copiedId = ref<string | null>(null);
+const failedId = ref<string | null>(null);
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 function formatsFor(value: string) {
   return formatColorValue(value);
 }
 
-function statusFor(value: string) {
-  if (failedColor.value === value) {
+function statusFor(id: string) {
+  if (failedId.value === id) {
     return 'Copy failed. Select the value and copy it manually.';
   }
-  if (copiedColor.value === value) {
+  if (copiedId.value === id) {
     return 'Copied hex.';
   }
   return '';
 }
 
-async function copyPaletteColor(value: string) {
-  const hex = formatsFor(value)?.hex ?? value;
+async function copyPaletteColor(item: PaletteColor) {
+  const hex = formatsFor(item.color)?.hex ?? item.color;
   const copied = await copyText(hex);
-  failedColor.value = copied ? null : value;
-  copiedColor.value = copied ? value : null;
+  failedId.value = copied ? null : item.id;
+  copiedId.value = copied ? item.id : null;
   window.clearTimeout(copyTimer);
   copyTimer = setTimeout(() => {
-    copiedColor.value = null;
-    failedColor.value = null;
+    copiedId.value = null;
+    failedId.value = null;
   }, 2000);
 }
 
-function removeColorFromPalette(color: string) {
+function removeColorFromPalette(id: string) {
   const palette = usePaletteStore();
-  palette.removeColor(color);
+  palette.removeColor(id);
 }
 </script>
 
