@@ -41,6 +41,8 @@ export default defineConfig((/* ctx */) => {
         // extendTsConfig (tsConfig) {}
       },
 
+      vueRouterMode: 'history',
+
       // publicPath: '/',
       // define: {},
       // defineEnv: {}
@@ -142,6 +144,7 @@ export default defineConfig((/* ctx */) => {
 
     // https://v2.quasar.dev/quasar-cli-vite/developing-ssg/configuring-ssg
     ssg: {
+      error404HtmlFilename: '404.html',
       // onSsgRendererError: 'abort',
       // ssgRendererConcurrency: 1,
       // ssgRendererRetryCount: 0,

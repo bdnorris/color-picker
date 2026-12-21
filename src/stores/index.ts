@@ -1,6 +1,21 @@
 import { defineStore } from "#q-app";
 import { createPinia } from "pinia";
-import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
+import { createPersistedState } from "pinia-plugin-persistedstate";
+
+const persistedStorage = {
+	getItem(key: string) {
+		if (typeof window === "undefined") {
+			return null;
+		}
+		return window.localStorage.getItem(key);
+	},
+	setItem(key: string, value: string) {
+		if (typeof window === "undefined") {
+			return;
+		}
+		window.localStorage.setItem(key, value);
+	},
+};
 
 /*
  * When adding new properties to stores, you should also
@@ -25,7 +40,7 @@ declare module "pinia" {
 
 export default defineStore((/* { ssrContext } */) => {
 	const pinia = createPinia();
-	pinia.use(piniaPluginPersistedstate);
+	pinia.use(createPersistedState({ storage: persistedStorage }));
 	// You can add Pinia plugins here
 	// pinia.use(SomePiniaPlugin)
 

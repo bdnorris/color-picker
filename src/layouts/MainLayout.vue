@@ -17,11 +17,13 @@
     </q-header>
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
-      <PaletteView />
+      <q-no-ssr>
+        <PaletteView />
+      </q-no-ssr>
     </q-drawer>
 
     <q-page-container>
-      <IndexPage />
+      <router-view />
     </q-page-container>
   </q-layout>
 </template>
@@ -29,7 +31,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import PaletteView from '@/components/PaletteView.vue';
-import IndexPage from '@/pages/IndexPage.vue';
 
 const leftDrawerOpen = ref(false);
 

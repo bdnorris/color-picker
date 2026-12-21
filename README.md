@@ -27,11 +27,13 @@ pnpm run lint:check
 # or: yarn/npm/bun run lint:check
 ```
 
-### Build the app for production
+### Build the static site
 
 ```bash
-quasar build
+npm run build
 ```
+
+The production build is Quasar static site generation (`quasar build -m ssg`). Output is `dist/ssg`. Netlify publishes that directory from `netlify.toml`.
 
 ### Customize the configuration
 
