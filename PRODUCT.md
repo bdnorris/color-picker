@@ -28,7 +28,7 @@ Confirmed trial capabilities:
 
 - Pick a color and copy usable values.
 - Support multiple color formats and conversions.
-- Save up to 6 colors to create a palette.
+- Save colors to create a palette.
 
 Confirmed constraints:
 
@@ -48,7 +48,7 @@ Absent, and not to be fabricated: real users, testimonials, case studies, press,
 ## Product Principles
 
 - Judge the work by whether Quasar can carry a small interactive tool end to end.
-- Treat the color picker as the trial vehicle: picking, conversion, copy, and a palette of up to 6 saved colors.
+- Treat the color picker as the trial vehicle: picking, conversion, copy, and a saved palette.
 - Keep the existing Quasar + Vue + TypeScript stack.
 - Keep claims honest to a personal experiment.
 - Design for the browser now, without closing off later native or desktop targets.
