@@ -27,7 +27,6 @@
           <code class="format-row__value">{{ row.value }}</code>
           <q-btn
             flat
-            dense
             no-caps
             class="format-row__copy"
             :label="copyLabel(row.id)"
@@ -130,14 +129,17 @@ async function copyFormat(id: FormatId, value: string) {
 }
 
 .lightness__slider {
-  display: block;
+  display: flex;
+  align-items: center;
   inline-size: 100%;
+  min-block-size: var(--target-min);
 }
 
 .lightness__track {
   position: relative;
   display: block;
-  block-size: 0.85rem;
+  inline-size: 100%;
+  block-size: var(--target-min);
   border-radius: 9999px;
 }
 
@@ -150,13 +152,12 @@ async function copyFormat(id: FormatId, value: string) {
 
 .lightness__thumb {
   display: block;
-  inline-size: 1.15rem;
-  block-size: 1.15rem;
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
   border: 2px solid white;
   border-radius: 9999px;
   background: var(--surface);
   cursor: grab;
-  top: -2px;
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.3),
     0 2px 4px rgb(0 0 0 / 0.3);
@@ -195,6 +196,11 @@ async function copyFormat(id: FormatId, value: string) {
   font-size: 0.95rem;
 }
 
+.format-row__copy {
+  min-inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+}
+
 .color-readout__status {
   min-block-size: 1.25rem;
   margin: 0.5rem 0 0;
@@ -208,6 +214,29 @@ async function copyFormat(id: FormatId, value: string) {
 
   .color-readout__swatch {
     display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .lightness__slider,
+  .lightness__track,
+  .lightness__thumb {
+    min-block-size: var(--target-touch);
+  }
+
+  .lightness__track,
+  .lightness__thumb {
+    block-size: var(--target-touch);
+  }
+
+  .lightness__thumb {
+    inline-size: var(--target-touch);
+    min-inline-size: var(--target-touch);
+  }
+
+  .format-row__copy {
+    min-inline-size: var(--target-touch);
+    min-block-size: var(--target-touch);
   }
 }
 </style>

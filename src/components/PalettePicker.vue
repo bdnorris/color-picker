@@ -58,14 +58,14 @@ function addColorToPalette() {
 .picker-shell {
   position: relative;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(var(--plane-min), 1fr) auto;
   inline-size: 100%;
-  block-size: calc(100dvh - var(--header-height));
+  min-block-size: calc(100dvh - var(--header-height));
 }
 
 .picker-stage {
   position: relative;
-  min-block-size: 0;
+  min-block-size: var(--plane-min);
 }
 
 .palette-picker {

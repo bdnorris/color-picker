@@ -5,6 +5,9 @@
   --surface: #fff;
   --text: #1d1d1d;
   --border: rgb(29 29 29 / 0.16);
+  --target-min: 1.5rem;
+  --target-touch: 2.75rem;
+  --plane-min: 10rem;
 }
 
 body {
@@ -13,4 +16,20 @@ body {
 
 .q-header {
   height: var(--header-height);
+}
+
+.menu-btn {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  min-inline-size: 2.25rem;
+  min-block-size: 2.25rem;
+}
+
+@media (pointer: coarse) {
+  .menu-btn {
+    inline-size: var(--target-touch);
+    block-size: var(--target-touch);
+    min-inline-size: var(--target-touch);
+    min-block-size: var(--target-touch);
+  }
 }

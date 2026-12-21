@@ -11,5 +11,6 @@ import PalettePicker from '../components/PalettePicker.vue';
 <style scoped>
 .picker-page {
   padding: 0;
+  overflow: auto;
 }
 </style>

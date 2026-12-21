@@ -14,8 +14,8 @@
         <q-item-label v-else>{{ item.color }}</q-item-label>
         <div class="palette-row__actions">
           <q-btn
+            class="palette-row__copy"
             flat
-            dense
             no-caps
             :label="copiedId === item.id ? 'Copied' : 'Copy hex'"
             :aria-label="`Copy hex ${formatsFor(item.color)?.hex ?? item.color}`"
@@ -28,7 +28,7 @@
       </q-item-section>
       <q-item-section side>
         <q-btn
-          size="sm"
+          class="palette-row__remove"
           icon="remove"
           :aria-label="`Remove ${formatsFor(item.color)?.hex ?? item.color}`"
           @click="removeColorFromPalette(item.id)"
@@ -93,6 +93,20 @@ function removeColorFromPalette(id: string) {
 
 .palette-row__actions {
   margin-block-start: 0.35rem;
+}
+
+.palette-row__copy,
+.palette-row__remove {
+  min-inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+}
+
+@media (pointer: coarse) {
+  .palette-row__copy,
+  .palette-row__remove {
+    min-inline-size: var(--target-touch);
+    min-block-size: var(--target-touch);
+  }
 }
 
 .palette-row__status {
